@@ -1,6 +1,6 @@
 import '@fontsource-variable/archivo/wdth.css';
 import './styles.css';
-import { findLocations } from './address-suggestions.js';
+import { findLocations, serviceLocations } from './address-suggestions.js';
 
 /* Menu (small screens) */
 const menuToggle = document.querySelector('.menu-toggle');
@@ -64,6 +64,84 @@ if (thermostat) {
 
   slider.addEventListener('input', update);
   update();
+}
+
+/* Service area map: point at, tap, or choose a county to see its cities */
+const mapWrap = document.querySelector('.map-wrap');
+
+if (mapWrap) {
+  const card = mapWrap.querySelector('.map-card');
+  const map = mapWrap.querySelector('.area-map');
+  const summary = document.querySelector('.county-cities');
+  const shapes = [...map.querySelectorAll('[data-county]')];
+  const citiesIn = (county) =>
+    serviceLocations.filter((location) => location.region === `${county} County`).map((location) => location.city);
+  const buttons = [...document.querySelectorAll('.county-list li')].map((item) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = item.textContent;
+    item.replaceChildren(button);
+    return button;
+  });
+
+  const fill = (element, county) => {
+    const title = document.createElement('strong');
+    title.textContent = `${county} County`;
+    element.replaceChildren(title, ` ${citiesIn(county).join(', ')}, and nearby areas`);
+    element.hidden = false;
+  };
+
+  const hideCard = () => {
+    card.hidden = true;
+    shapes.forEach((shape) => shape.classList.remove('is-active'));
+  };
+
+  const showCounty = (county) => {
+    const shape = shapes.find((item) => item.dataset.county === county);
+    const box = shape.getBBox();
+    const view = map.viewBox.baseVal;
+    const mapBox = map.getBoundingClientRect();
+    const scale = mapBox.width / view.width;
+    const mapLeft = mapBox.left - mapWrap.getBoundingClientRect().left;
+
+    shapes.forEach((item) => item.classList.toggle('is-active', item === shape));
+    buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.textContent === county)));
+    fill(summary, county);
+    fill(card, county);
+
+    // Sits above the county, or below it when there is no room. Never leaves the map.
+    const center = mapLeft + (box.x + box.width / 2) * scale;
+    const left = Math.min(Math.max(center - card.offsetWidth / 2, 0), mapWrap.clientWidth - card.offsetWidth);
+    const above = box.y * scale - card.offsetHeight - 8;
+    card.style.left = `${left}px`;
+    card.style.top = `${above >= 0 ? above : (box.y + box.height) * scale + 8}px`;
+  };
+
+  summary.textContent = 'Choose a county to see some of the cities we serve.';
+  summary.hidden = false;
+
+  buttons.forEach((button) => {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => showCounty(button.textContent));
+    button.addEventListener('mouseenter', () => showCounty(button.textContent));
+    button.addEventListener('mouseleave', hideCard);
+    button.addEventListener('blur', hideCard);
+  });
+  shapes.forEach((shape) => {
+    shape.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') showCounty(shape.dataset.county);
+    });
+    shape.addEventListener('click', () => showCounty(shape.dataset.county));
+  });
+  mapWrap.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') hideCard();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('[data-county], .county-list')) hideCard();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hideCard();
+  });
 }
 
 /* Dialogs share one close behavior. The browser returns focus by itself. */

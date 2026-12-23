@@ -1,4 +1,4 @@
-const serviceLocations = [
+export const serviceLocations = [
   { city: 'Sanford', region: 'Seminole County', zip: '32773' },
   { city: 'Lake Mary', region: 'Seminole County', zip: '32746' },
   { city: 'Longwood', region: 'Seminole County', zip: '32750' },
@@ -17,6 +17,8 @@ const serviceLocations = [
   { city: 'DeLand', region: 'Volusia County', zip: '32720' },
   { city: 'Daytona Beach', region: 'Volusia County', zip: '32114' },
   { city: 'Ocala', region: 'Marion County', zip: '34470' },
+  { city: 'Belleview', region: 'Marion County', zip: '34420' },
+  { city: 'Dunnellon', region: 'Marion County', zip: '34432' },
   { city: 'Gainesville', region: 'Alachua County', zip: '32601' },
   { city: 'Alachua', region: 'Alachua County', zip: '32615' },
   { city: 'High Springs', region: 'Alachua County', zip: '32643' },
