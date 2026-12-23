@@ -200,7 +200,6 @@ main:focus {
 .utility :focus-visible,
 .hero :focus-visible,
 .page-head :focus-visible,
-.areas :focus-visible,
 .site-footer :focus-visible {
   outline-color: #fff;
 }
@@ -563,17 +562,7 @@ main:focus {
 
 /* Home: service areas */
 .areas {
-  background: var(--navy-dark);
-  color: #fff;
-}
-
-.areas h2 {
-  color: #fff;
-}
-
-.areas a {
-  color: #fff;
-  font-weight: 700;
+  background: var(--sky);
 }
 
 .areas p {
@@ -582,37 +571,68 @@ main:focus {
 
 .areas-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: clamp(2rem, 5vw, 4rem);
 }
 
-.county-map {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: 5.2rem;
-  gap: 5px;
-}
-
-.county-map li {
-  display: grid;
-  grid-area: var(--at);
-  place-content: center;
-  padding: 0.25rem;
-  background: var(--navy);
+.county-list {
+  columns: 3 7.5rem;
+  margin-top: 1.6rem;
+  padding-block: 1.1rem;
+  border-block: 2px solid var(--navy-dark);
+  color: var(--navy-dark);
   font-weight: 700;
-  line-height: 1.25;
-  text-align: center;
 }
 
-.county-map .home-county {
-  background: var(--orange);
-  color: #0a234a;
+.county-list li {
+  break-inside: avoid;
+  padding-block: 0.2rem;
 }
 
-.county-map span {
-  font-size: 0.86rem;
-  font-weight: 600;
+.area-map {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin-inline: auto;
+}
+
+.map-rest {
+  fill: #c5d8ef;
+}
+
+.map-served path {
+  fill: var(--navy);
+  stroke: var(--sky);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.map-served .map-home {
+  fill: var(--orange);
+}
+
+.map-labels {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 650;
+  text-anchor: middle;
+}
+
+.map-labels .map-label-outside {
+  fill: var(--navy-dark);
+  text-anchor: end;
+}
+
+.map-labels .map-label-home {
+  fill: #0a234a;
+}
+
+.map-pin circle {
+  fill: #fff;
+  stroke: #0a234a;
+  stroke-width: 4;
 }
 
 /* Home: about and reviews */
@@ -1028,13 +1048,9 @@ dialog::backdrop {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .county-map {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: minmax(3.4rem, auto);
-  }
-
-  .county-map li {
-    grid-area: auto;
+  /* Too small to read at this size; the list above names every county. */
+  .map-labels {
+    display: none;
   }
 }
 
