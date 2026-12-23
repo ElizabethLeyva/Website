@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Book AC & Heating Service | Advanced Technology Heating & Cooling</title>
+    <title>Book AC &amp; Heating Service | Advanced Technology Heating &amp; Cooling</title>
     <meta
       name="description"
-      content="Book AC repair, heating service, maintenance, duct cleaning, or HVAC installation with Advanced Technology Heating & Cooling. Serving Sanford and Central Florida 24/7."
+      content="Book AC repair, heating service, maintenance, duct cleaning, or HVAC installation with Advanced Technology Heating &amp; Cooling. Serving Sanford and Central Florida 24/7."
     />
     <meta name="theme-color" content="#153f7f" />
     <meta name="format-detection" content="telephone=yes" />
     <link rel="canonical" href="https://www.advancedtechnologyhc.com/schedule.html" />
     <meta property="og:url" content="https://www.advancedtechnologyhc.com/schedule.html" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Book AC & Heating Service | Advanced Technology" />
+    <meta property="og:title" content="Book AC &amp; Heating Service | Advanced Technology" />
     <meta
       property="og:description"
-      content="Schedule 24/7 AC and heating service with Advanced Technology Heating & Cooling."
+      content="Schedule 24/7 AC and heating service with Advanced Technology Heating &amp; Cooling."
     />
     <meta
       property="og:image"
@@ -25,116 +25,75 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <div id="app">
-      <header class="top-strip">
-        <p>call our office today : <a href="tel:4076755109">(407)-675-5109</a> <a href="tel:3213631397">(321)-363-1397</a></p>
-      </header>
-
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="logo-link" href="/" aria-label="Advanced Technology Heating and Cooling home">
-          <img
-            src="https://static.wixstatic.com/media/4c54f0_485134430cee421bab5f4c32923b135f~mv2.jpg/v1/fill/w_499,h_120,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo-01.jpg"
-            alt="Advanced Technology Heating and Cooling"
-          />
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-        <div class="nav-links" id="site-menu">
-          <a href="/">Home</a>
-          <a href="/#services">Services</a>
-          <a href="/gallery.html">Gallery</a>
-          <a href="/#areas">Service Areas</a>
-          <a href="/#about">About Us</a>
-          <a class="book-link" href="/schedule.html">Book Now</a>
-        </div>
-      </nav>
-
-      <main>
-        <section class="booking-page">
-          <div class="booking-heading">
-            <h1>Book Your AC & Heating Service</h1>
-            <p>
-              Fill out the form below and our team will reach out shortly to confirm
-              your appointment.
-            </p>
+    <!-- header -->
+    <main id="main" tabindex="-1">
+      <section class="page-head"><div class="wrap">
+        <h1>Book service</h1>
+        <p>Tell us what you need and when. Our team will reach out shortly to confirm your appointment.</p>
+      </div></section>
+      <div class="wrap section booking">
+        <form class="booking-form" action="https://formsubmit.co/advancedtechhc@gmail.com" method="POST" target="booking-submit-frame">
+          <input type="hidden" name="_subject" value="New HVAC Appointment Request" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <div class="honeypot" aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off" /></div>
+          <p class="wide">All fields are required.</p>
+          <div class="field">
+            <label for="first-name">First name</label>
+            <input id="first-name" name="first_name" type="text" autocomplete="given-name" required aria-describedby="first-name-error" />
+            <p class="error" id="first-name-error" hidden></p>
           </div>
-
-          <form
-            class="booking-form"
-            action="https://formsubmit.co/advancedtechhc@gmail.com"
-            method="POST"
-            target="booking-submit-frame"
-          >
-            <input type="hidden" name="_subject" value="New HVAC Appointment Request" />
-            <input type="hidden" name="_template" value="table" />
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="text" name="_honey" class="hidden-field" tabindex="-1" autocomplete="off" />
-
-            <label>
-              First name <span>(Required)</span>
-              <input type="text" name="first_name" required />
-            </label>
-
-            <label>
-              Last name <span>(Required)</span>
-              <input type="text" name="last_name" required />
-            </label>
-
-            <label>
-              Phone <span>(Required)</span>
-              <input type="tel" name="phone" required />
-            </label>
-
-            <label>
-              Date of appointment wanted <span>(Required)</span>
-              <input type="date" name="appointment_date" required />
-            </label>
-
-            <label>
-              Time of appointment wanted <span>(Required)</span>
-              <input type="time" name="appointment_time" required />
-            </label>
-
-            <label class="address-field">
-              Address <span>(Required)</span>
-              <input
-                id="service-address"
-                type="text"
-                name="address"
-                placeholder="Start typing your street address"
-                autocomplete="street-address"
-                aria-autocomplete="list"
-                aria-expanded="false"
-                aria-controls="address-suggestions"
-                required
-              />
-            </label>
-
-            <label>
-              Description of services wanted <span>(Required)</span>
-              <textarea name="service_description" rows="6" required></textarea>
-            </label>
-
-            <button type="submit">Submit</button>
-            <p class="form-note">
-              Need help? Please contact the office directly at <a href="tel:3213631397">(321) 363-1397</a>.
-            </p>
-          </form>
-          <iframe class="hidden-frame" name="booking-submit-frame" title="Form submission"></iframe>
-        </section>
-      </main>
-
-      <div class="submission-modal" role="dialog" aria-modal="true" aria-labelledby="submission-title" hidden>
-        <div class="submission-modal-card">
-          <h2 id="submission-title">Thank you for submitting.</h2>
-          <p>Our team will reach out to you shortly.</p>
-          <button type="button" class="modal-close">Close</button>
-        </div>
+          <div class="field">
+            <label for="last-name">Last name</label>
+            <input id="last-name" name="last_name" type="text" autocomplete="family-name" required aria-describedby="last-name-error" />
+            <p class="error" id="last-name-error" hidden></p>
+          </div>
+          <div class="field wide">
+            <label for="phone">Phone</label>
+            <p class="hint" id="phone-hint">10 digits, for example 321-555-0123</p>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-hint phone-error" />
+            <p class="error" id="phone-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" name="appointment_date" type="date" required aria-describedby="date-error" />
+            <p class="error" id="date-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="time">Preferred time</label>
+            <input id="time" name="appointment_time" type="time" required aria-describedby="time-error" />
+            <p class="error" id="time-error" hidden></p>
+          </div>
+          <div class="field wide">
+            <label for="service-address">Service address</label>
+            <p class="hint" id="service-address-hint">Street, then city. Suggestions appear as you type; use the arrow keys to choose one.</p>
+            <input id="service-address" name="address" type="text" autocomplete="street-address" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="address-suggestions" required aria-describedby="service-address-hint service-address-error" />
+            <p class="error" id="service-address-error" hidden></p>
+          </div>
+          <div class="field wide">
+            <label for="details">What do you need help with?</label>
+            <textarea id="details" name="service_description" rows="5" required aria-describedby="details-error"></textarea>
+            <p class="error" id="details-error" hidden></p>
+          </div>
+          <div class="wide">
+            <button class="button button-orange" type="submit">Request appointment</button>
+            <p class="form-status" role="status"></p>
+          </div>
+        </form>
+        <aside class="booking-help" aria-labelledby="help-title">
+          <h2 id="help-title">Is it urgent?</h2>
+          <p>Skip the form and call. We answer 24/7.</p>
+          <p><a class="button button-navy" href="tel:+13213631397">Call (321) 363-1397</a></p>
+        </aside>
+        <iframe class="hidden-frame" name="booking-submit-frame" title="Form submission" tabindex="-1" aria-hidden="true"></iframe>
       </div>
-    </div>
+      <dialog class="confirmation" aria-labelledby="confirmation-title">
+        <h2 id="confirmation-title">Appointment requested</h2>
+        <p>Thank you. Our team will reach out shortly to confirm. If you need us sooner, call (321) 363-1397.</p>
+        <button type="button" class="button button-orange" data-close>Close</button>
+      </dialog>
+    </main>
+    <!-- footer -->
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
